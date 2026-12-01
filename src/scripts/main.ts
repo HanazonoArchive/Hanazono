@@ -78,7 +78,7 @@ const setPl = (open: boolean) => { flag('pl-open', open); discBtn.setAttribute('
 window.addEventListener('hz:track', (e) => {
   const { index, track } = (e as CustomEvent).detail;
   dj.querySelector('[data-dj-title]')!.textContent = track.title;
-  dj.querySelector('[data-dj-meta]')!.textContent = `${track.artist} · ${track.bpm} BPM`;
+  dj.querySelector('[data-dj-meta]')!.textContent = [track.artist, `${track.bpm} BPM`].filter(Boolean).join(' · ');
   trackBtns.forEach((b, i) => b.classList.toggle('cur', i === index));
   peek();
 });

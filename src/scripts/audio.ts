@@ -1,4 +1,5 @@
-import { site, type Track } from '../site.config';
+import type { Track } from '../site.config';
+import { playlist } from './playlist';
 import { flag } from './state';
 
 type BeatFn = (beat: number) => void;
@@ -23,7 +24,7 @@ export class Engine {
   bass = 0;
   level = 0;
   index = 0;
-  track: Track = site.playlist[0];
+  track: Track = playlist[0];
   duration = 0;
   private src?: AudioBufferSourceNode;
   private token = 0;
@@ -60,7 +61,7 @@ export class Engine {
   }
 
   /** Download a track (the first one by default) with real progress. */
-  load(onProgress?: (p: number) => void, t: Track = site.playlist[0]): Promise<ArrayBuffer | undefined> {
+  load(onProgress?: (p: number) => void, t: Track = playlist[0]): Promise<ArrayBuffer | undefined> {
     const cached = this.raws.get(t.src);
     if (cached) { cached.then(() => onProgress?.(1)); return cached; }
     const job = (async () => {
@@ -160,7 +161,7 @@ export class Engine {
   async play(i: number, at = 0, join = false) {
     if (!this.ctx || !this.analyser) { this.index = i; return this.start(); }
     const my = ++this.token;
-    const t = site.playlist[(i + site.playlist.length) % site.playlist.length];
+    const t = playlist[(i + playlist.length) % playlist.length];
     if (this.ctx.state === 'suspended') await this.ctx.resume(); // e.g. after pause
     this.setPaused(false);
     const buf = await this.decode(t);
@@ -169,7 +170,7 @@ export class Engine {
     if (this.src) { this.src.onended = null; try { this.src.stop(); } catch {} this.src.disconnect(); }
     const src = this.ctx.createBufferSource();
     src.buffer = buf;
-    const loop = t.loop ?? false;
+    const loop = t.loop ?? false; // tracks play once; when one ends the next starts (wrapping back to Intro)
     src.loop = loop;
     let pos = Math.min(at, buf.duration - 0.01);
     if (loop) {
@@ -181,7 +182,7 @@ export class Engine {
     src.connect(this.analyser);
     this.src = src;
     this.track = t;
-    this.index = site.playlist.indexOf(t);
+    this.index = playlist.indexOf(t);
     this.duration = buf.duration;
     const when = this.ctx.currentTime + 0.05;
     this.startedAt = when - at; // keeps `elapsed` continuous when joining a running clock

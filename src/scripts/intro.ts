@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { engine } from './audio';
 import { flag } from './state';
 import { site } from '../site.config';
+import { playlist } from './playlist';
 
 const KEY = 'hz:intro-seen';
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -219,7 +220,7 @@ export function runBoot(replay = false) {
   const bar = boot.querySelector<HTMLElement>('.line i')!;
   const log = boot.querySelector<HTMLElement>('.bootlog')!;
   const bx = boot.querySelector<HTMLElement>('.bootbox')!;
-  const theme = site.playlist[0];
+  const theme = playlist[0];
 
   // reset everything (the same elements are reused for every replay)
   queue = [];

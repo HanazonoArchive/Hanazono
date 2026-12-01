@@ -2,7 +2,9 @@
 import { site } from '../site.config';
 import { profile } from '../lib/data';
 const avatar = profile.avatar;
-const first = site.playlist[0];
+import { buildPlaylist, trackMeta } from '../lib/playlist';
+const playlist = buildPlaylist();
+const first = playlist[0];
 ---
 <!-- Everything here survives page navigation (transition:persist), so the music never restarts. -->
 <canvas id="bg" aria-hidden="true" transition:persist="bg"></canvas>
@@ -26,7 +28,7 @@ const first = site.playlist[0];
   <div class="info">
     <small data-dj-state>TAP TO PLAY</small>
     <b data-dj-title>{first.title}</b>
-    <span data-dj-meta>{first.artist} · {first.bpm} BPM</span>
+    <span data-dj-meta>{trackMeta(first)}</span>
   </div>
   <div class="ctrls" role="group" aria-label="Playback">
     <button type="button" data-prev aria-label="Previous track">
@@ -49,14 +51,15 @@ const first = site.playlist[0];
   <div class="bar"><i></i></div>
 </aside>
 
+<script type="application/json" id="hz-playlist" set:html={JSON.stringify(playlist).replace(/</g, '\\u003c')}></script>
 <section class="pl" id="playlist" aria-label="Playlist" transition:persist="pl">
-  <header><span class="label acc">Playlist</span><span class="label">{site.playlist.length} {site.playlist.length === 1 ? 'track' : 'tracks'}</span></header>
+  <header><span class="label acc">Playlist</span><span class="label">{playlist.length} {playlist.length === 1 ? 'track' : 'tracks'}</span></header>
   <ol>
-    {site.playlist.map((t, i) => (
+    {playlist.map((t, i) => (
       <li>
         <button type="button" data-track={i}>
           <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
-          <span class="tt"><b>{t.title}</b><small>{t.artist} · {t.bpm} BPM</small></span>
+          <span class="tt"><b>{t.title}</b><small>{trackMeta(t)}</small></span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
       </li>

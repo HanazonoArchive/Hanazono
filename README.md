@@ -74,15 +74,19 @@ draft: false
 Write here.
 ```
 
-**Add your own music.** Put mp3s in `public/audio/` and add them to `playlist` in `src/site.config.ts`:
+**Add your own music.** Drop audio files (mp3, ogg, m4a, wav…) into `public/audio/`. They're picked up automatically on the next build and show in the playlist (click the spinning disc).
+
+- A file named **`Intro`** (`Intro.mp3`, any capitalisation) always plays first: on the intro, when someone clicks your picture on the home page, and as track 01.
+- When a track finishes, the next one starts; after the last one it goes back to Intro.
+- Other files are sorted by name and get their title from the file name (`my_new-song.mp3` → "My New Song") at `defaultBpm`. To set a proper title, artist or BPM, list the file in `tracks` in `src/site.config.ts`:
 
 ```ts
 { src: '/audio/my-song.mp3', title: 'My Song', artist: 'Me', bpm: 175 },
 ```
 
-They show up in the playlist (click the spinning disc in the corner). The player has previous / play-pause / next buttons; pausing freezes the beat visuals too, and clicking the avatar on the home page always restarts the theme with the intro, even when paused. Songs play once and then the next one starts; set `loop: true` with `loopStart` / `loopEnd` (seconds) to loop a section instead. `bpm` and `offset` drive the beat pulse, so set them per song.
+The player has previous / play-pause / next buttons; pausing freezes the beat visuals too.
 
-The **first** entry is the theme: the intro is timed to it, with the last word landing on `dropBeat` (16). The included `theme.mp3` is a generated placeholder (180 BPM, 4-bar build, drop at beat 16); `scripts/make-demo-track.py` regenerates it. To use your own theme, make the drop land on beat 16, or change `dropBeat`.
+The intro animation is timed to the Intro track: its last word lands on `dropBeat` (beat 16). The included `Intro.mp3` is a generated placeholder (180 BPM, 4-bar build, drop at beat 16); `scripts/make-demo-track.py` regenerates it. For your own Intro, put the drop on beat 16 or change `dropBeat`, and set its real BPM in `tracks`.
 
 **Change the intro words.** In `src/site.config.ts`, `site.intro.words` flash one per beat (TOMORROW, BEYOND, HORIZON…) and `site.intro.word` is the one it lands on at the drop (FUTURE). Nav labels (and the small line shown on the loading cover) are in `site.nav`. Set `oncePerSession: false` to show the intro on every visit while you tweak it (or click the avatar in the centre of the home page).
 

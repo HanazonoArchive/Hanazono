@@ -11,32 +11,26 @@ export type Track = {
 
 /**
  * One place to tune the feel of the site.
- * Add your own music: drop mp3s in /public/audio and list them in `playlist`.
+ * Add your own music: drop audio files into /public/audio (see `tracks`).
  */
 export const site = {
   title: 'Hanazono',
   handle: 'HANAZONO',
   description: 'Jay Mark V. Agsoy — software developer and systems engineer. Projects, write-ups and experiments.',
   /**
-   * The music. The first entry is the theme: the intro is timed to it (drop on beat 16).
-   * Add your own songs below it; they show up in the disc player's playlist.
-   *   loop: true  → loops between loopStart and loopEnd forever
-   *   loop: false → plays once, then the next song starts
+   * The music. Every audio file in /public/audio is picked up automatically:
+   *  - a file named Intro (Intro.mp3, intro.ogg, …) always plays first — on the intro,
+   *    when someone clicks your picture, and as track 01 of the playlist
+   *  - when a track ends the next one starts; after the last one it goes back to Intro
+   *  - files not listed below get their title from the file name and `defaultBpm`
+   * List a file here only to give it a nicer title, an artist or its real BPM.
    */
-  playlist: [
-    {
-      src: '/audio/theme.mp3',
-      title: 'Hanazono Theme (demo)',
-      artist: 'generated placeholder',
-      bpm: 180,
-      offset: 0, // seconds before beat 1 — nudge if the visuals feel early/late
-      loop: true,
-      loopStart: (16 * 60) / 180, // after the 4-bar build
-      loopEnd: (80 * 60) / 180, // 16-bar drop
-    },
+  tracks: [
+    { src: '/audio/Intro.mp3', title: 'Hanazono Theme (demo)', artist: 'generated placeholder', bpm: 180 },
     // { src: '/audio/my-song.mp3', title: 'My Song', artist: 'Me', bpm: 175 },
   ] as Track[],
-  /** beat of the theme the intro's last word lands on */
+  defaultBpm: 180,
+  /** beat of the Intro track the intro animation's last word lands on */
   dropBeat: 16,
   intro: {
     /** the word the intro lands on at the drop */

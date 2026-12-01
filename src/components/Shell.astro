@@ -1,0 +1,77 @@
+---
+import { site } from '../site.config';
+import { profile } from '../lib/data';
+const avatar = profile.avatar;
+const first = site.playlist[0];
+---
+<!-- Everything here survives page navigation (transition:persist), so the music never restarts. -->
+<canvas id="bg" aria-hidden="true" transition:persist="bg"></canvas>
+
+<header class="head" transition:persist="head">
+  <a class="brand" href="/" data-label="HOME" data-sub="start">
+    <img src={avatar} alt="" width="32" height="32" data-avatar onerror="this.onerror=null;this.src='/images/HanazonoLogo.png'" />
+    <b>{site.handle}</b>
+  </a>
+  <nav class="nav" aria-label="Main">
+    {site.nav.map((n) => (
+      <a href={n.href} data-label={n.label} data-sub={n.sub}><span>{n.label}</span></a>
+    ))}
+  </nav>
+</header>
+
+<aside class="dj idle" aria-label="Music player" transition:persist="dj">
+  <button class="disc" type="button" data-play aria-label="Play music" aria-expanded="false" aria-controls="playlist">
+    <img src={avatar} alt="" width="44" height="44" data-avatar onerror="this.onerror=null;this.src='/images/HanazonoLogo.png'" />
+  </button>
+  <div class="info">
+    <small data-dj-state>TAP TO PLAY</small>
+    <b data-dj-title>{first.title}</b>
+    <span data-dj-meta>{first.artist} · {first.bpm} BPM</span>
+  </div>
+  <button class="mute" type="button" data-mute aria-pressed="false" aria-label="Mute music">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M4 9h4l5-4v14l-5-4H4z" />
+      <path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+      <path class="off" d="M16 9l6 6M22 9l-6 6" style="display:none" />
+    </svg>
+  </button>
+  <div class="bar"><i></i></div>
+</aside>
+
+<section class="pl" id="playlist" aria-label="Playlist" transition:persist="pl">
+  <header><span class="label acc">Playlist</span><span class="label">{site.playlist.length} {site.playlist.length === 1 ? 'track' : 'tracks'}</span></header>
+  <ol>
+    {site.playlist.map((t, i) => (
+      <li>
+        <button type="button" data-track={i}>
+          <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
+          <span class="tt"><b>{t.title}</b><small>{t.artist} · {t.bpm} BPM</small></span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<div class="cover" aria-hidden="true" transition:persist="cover">
+  <div class="pattern" aria-hidden="true"></div>
+  <div class="jp">start</div>
+  <div class="t">HOME</div>
+  <div class="u"><i></i></div>
+  <div class="p">NOW LOADING</div>
+</div>
+
+<div class="boot" transition:persist="boot">
+  <div class="bootbox">
+    <span class="label acc">{site.handle} · system boot</span>
+    <div class="row2"><span class="pct"><span data-pct>0</span>%</span><span class="label">NOW LOADING</span></div>
+    <div class="line"><i></i></div>
+    <div class="bootlog" aria-live="polite"></div>
+  </div>
+</div>
+<div class="kin" aria-hidden="true" transition:persist="kin"></div>
+<button class="skip" type="button" hidden transition:persist="skip">SKIP ▸▸ ESC</button>
+
+<script>
+  import '../scripts/main.ts';
+</script>

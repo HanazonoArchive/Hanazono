@@ -1,0 +1,36 @@
+{
+  "Backend": [
+    "Hono",
+    "TypeScript",
+    "Node.js",
+    "Python",
+    "Cloudflare Workers",
+    "Workers AI",
+    "Laravel"
+  ],
+  "Frontend": [
+    "React",
+    "Vue",
+    "Vanilla JavaScript",
+    "CSS3",
+    "HTML5",
+    "Tailwind CSS"
+  ],
+  "Systems & RE": [
+    "Rust",
+    "C/C++",
+    "C# / .NET",
+    "Ghidra",
+    "x64dbg",
+    "HxD Hex Editor",
+    "Binary Forensics"
+  ],
+  "Mobile & Data": [
+    "Flutter",
+    "Firebase",
+    "SQL & Schema Design",
+    "MySQL",
+    "Docker",
+    "Streamlit"
+  ]
+}

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { repo, pad } from '../../lib/data';
+
+const projects = (await getCollection('projects')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+const rows = projects.map((p, i) => {
+  const r = repo(p.data.githubRepo);
+  return {
+    p, i,
+    lang: r?.telemetry.language ?? p.data.technologies[0] ?? '—',
+    release: r?.telemetry.latestRelease?.tagName ?? 'rolling',
+  };
+});
+const f = rows[0];
+---
+<Base title="Projects" description="Selected projects by Jay Mark V. Agsoy.">
+  <PageHead en="Track select" index="02" title="Projects" lead="Hover or use ↑ ↓ to preview. Open one to see the full write-up." />
+
+  <section class="select">
+    <ol class="list" data-select>
+      {rows.map(({ p, i, lang, release }) => (
+        <li data-reveal>
+          <a
+            href={`/projects/${p.id}/`} data-card data-flash={p.data.title.toUpperCase()} data-label={p.data.title.toUpperCase()}
+            data-title={p.data.title} data-kicker={p.data.kicker} data-summary={p.data.summary} data-img={p.data.image}
+            data-lang={lang} data-release={release} data-index={`TRACK ${pad(i + 1)}`}
+          >
+            <span class="n mono">{pad(i + 1)}</span>
+            <span class="t"><b>{p.data.title}</b><small>{p.data.kicker}</small></span>
+            <span class="l mono">{lang}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <aside class="preview" data-preview aria-live="polite">
+      <div class="img" data-pv-frame><img data-pv-img src={f.p.data.image} alt={f.p.data.title} /></div>
+      <span class="label acc" data-pv-anim><span data-pv="index">TRACK 01</span></span>
+      <h2 class="h2" data-pv="title" data-pv-anim>{f.p.data.title}</h2>
+      <p class="muted" data-pv="summary" data-pv-anim>{f.p.data.summary}</p>
+      <dl data-pv-anim>
+        <div><dt>Type</dt><dd data-pv="kicker">{f.p.data.kicker}</dd></div>
+        <div><dt>Language</dt><dd data-pv="lang">{f.lang}</dd></div>
+        <div><dt>Release</dt><dd data-pv="release">{f.release}</dd></div>
+      </dl>
+      <a class="btn solid" data-pv-open href={`/projects/${f.p.id}/`} data-label={f.p.data.title.toUpperCase()}>Open →</a>
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .select { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .list a {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: center;
+    padding: 20px 4px; border-bottom: 1px solid var(--line); text-decoration: none; position: relative;
+  }
+  .list a::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--acc); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease); }
+  .list a.sel::after { transform: none; }
+  .n { font-size: 11px; color: var(--dim); transition: color 0.2s; }
+  .t b { display: block; font-weight: 700; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; transition: color 0.2s; }
+  .t small { display: block; color: var(--dim); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .l { font-size: 11px; color: var(--dim); white-space: nowrap; }
+  .list a.sel .n, .list a.sel b { color: var(--acc); }
+
+  .preview { position: sticky; top: calc(var(--head) + 28px); display: grid; gap: 14px; justify-items: start; }
+  .img { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg2); border: 1px solid var(--line); }
+  .img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .preview .h2 { margin: 0; }
+  .preview .muted { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  dl { margin: 4px 0 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; }
+  dt { font: 500 10px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+  dd { margin: 2px 0 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  @media (max-width: 900px) {
+    .select { grid-template-columns: minmax(0, 1fr); }
+    .preview { display: none; }
+  }
+</style>

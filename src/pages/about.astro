@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { profile, skills, explorations, timeline, pad } from '../lib/data';
+
+const about = timeline.find((t) => t.id === 'sec-about')!;
+const groups = Object.entries(skills as Record<string, string[]>);
+---
+<Base title="About" description={profile.bio}>
+  <PageHead en="Profile" index="01" title={about.title} lead={about.thought} />
+
+  <section class="sec">
+    <span class="label">Player</span>
+    <div class="who" data-reveal>
+      <img src={profile.avatar} alt="" width="120" height="120" data-avatar onerror="this.onerror=null;this.src='/images/HanazonoLogo.png'" />
+      <dl>
+        <div><dt>Name</dt><dd>{profile.name}</dd></div>
+        <div><dt>Role</dt><dd>{profile.badge}</dd></div>
+        <div><dt>Study</dt><dd>{profile.major}, {profile.education} ({profile.educationYears})</dd></div>
+        <div><dt>Status</dt><dd class="acc">{profile.status}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Story</span>
+    <div class="prose" data-reveal>{about.paragraphs.map((p) => <p set:html={p} />)}</div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Directive</span>
+    <blockquote class="quote" data-reveal>{about.quote}</blockquote>
+  </section>
+
+  <section class="sec">
+    <span class="label">Pillars</span>
+    <div class="grid" data-reveal>
+      {about.subsections?.map((s, i) => (
+        <article><span class="mono n">{pad(i + 1)}</span><h3 class="h3">{s.title}</h3><p class="muted">{s.description}</p></article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Rules</span>
+    <ol class="rules" data-reveal>{profile.philosophy.map((r) => <li>{r}</li>)}</ol>
+  </section>
+
+  <section class="sec">
+    <span class="label">Experience</span>
+    <div data-reveal>
+      {profile.experience.map((x) => (
+        <article class="job">
+          <div class="jobhead"><h3 class="h3">{x.role} <span class="muted">· {x.company}</span></h3><span class="mono muted">{x.period}</span></div>
+          <ul class="bul">{x.bullets.map((b) => <li>{b}</li>)}</ul>
+          <ul class="tags">{x.tags.map((t) => <li>{t}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Toolkit</span>
+    <div class="grid" data-reveal>
+      {groups.map(([k, v]) => (
+        <div><h3 class="mono gh">{k}</h3><ul class="plain">{v.map((s) => <li>{s}</li>)}</ul></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Side quests</span>
+    <div class="grid two" data-reveal>
+      {explorations.map((e) => <article><h3 class="h3">{e.title}</h3><p class="muted">{e.description}</p></article>)}
+    </div>
+  </section>
+
+  <section class="sec">
+    <span></span>
+    <div class="row" data-reveal>
+      <a class="btn solid" href="/projects/" data-label="PROJECTS">Projects →</a>
+      <a class="btn" href={profile.links.resume} target="_blank" rel="noopener" data-astro-reload>Résumé (PDF)</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .who { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .who img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+  dl { margin: 0; display: grid; gap: 8px; flex: 1; min-width: 260px; }
+  dl div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
+  dt { font: 500 11px/2.2 var(--mono); letter-spacing: 0.2em; color: var(--dim); text-transform: uppercase; }
+  dd { margin: 0; }
+  .prose { max-width: 66ch; }
+  .prose p { font-size: 18px; color: var(--soft); margin: 0 0 18px; }
+  .prose :global(strong) { color: var(--ink); font-weight: 700; }
+  .quote { margin: 0; font-weight: 300; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.45; max-width: 34ch; text-wrap: balance; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px 40px; }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .grid p { margin: 0; font-size: 15px; }
+  .n { font-size: 11px; color: var(--acc); }
+  .rules { margin: 0; padding-left: 1.4em; display: grid; gap: 12px; font-size: 18px; max-width: 60ch; }
+  .rules li::marker { font: 12px var(--mono); color: var(--acc); }
+  .job + .job { margin-top: 32px; }
+  .jobhead { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .jobhead .mono { font-size: 12px; }
+  .bul { margin: 8px 0 14px; padding-left: 1.1em; color: var(--soft); max-width: 70ch; }
+  .bul li { margin-bottom: 6px; }
+  .gh { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--acc); margin: 0 0 12px; font-weight: 500; }
+  .plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; color: var(--soft); }
+</style>

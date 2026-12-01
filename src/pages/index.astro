@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { profile, certifications, pad } from '../lib/data';
+import { site } from '../site.config';
+
+const projects = await getCollection('projects');
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const latest = posts[0];
+const counts: Record<string, string> = {
+  '/about/': 'profile',
+  '/projects/': `${projects.length} tracks`,
+  '/blog/': `${posts.length} logs`,
+  '/credentials/': `${certifications.length} certified`,
+  '/contact/': 'say hi',
+};
+const menu = site.nav.filter((n) => n.href !== '/');
+const [first, ...rest] = profile.name.replace(/\s[A-Z]\.\s/, ' ').split(' ');
+---
+<Base>
+  <section class="home">
+    <div class="intro">
+      <h1 class="name" data-split>{first} {rest.slice(0, -1).join(' ')}<br />{rest.at(-1)}</h1>
+      <p class="role" data-reveal>{profile.badge.replace('|', '·')}</p>
+      <p class="tag" data-reveal>{profile.tagline}</p>
+      <p class="bio" data-reveal>{profile.bio}</p>
+      <div class="row" data-reveal>
+        <a class="textlink" href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
+        <a class="textlink" href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a class="textlink" href={profile.links.resume} target="_blank" rel="noopener" data-astro-reload>Résumé</a>
+      </div>
+    </div>
+
+    <div class="stage" data-reveal>
+      <canvas id="viz" aria-hidden="true"></canvas>
+      <button class="core" type="button" aria-label="Beat core: play music, or replay the intro">
+        <img src={profile.avatar} alt={`${profile.name}'s avatar`} width="460" height="460" data-avatar onerror="this.onerror=null;this.src='/images/HanazonoLogo.png'" />
+      </button>
+    </div>
+
+    <nav class="menu" aria-label="Sections">
+      {menu.map((m, i) => (
+        <a href={m.href} data-label={m.label} data-flash={m.label} data-reveal>
+          <span class="n mono">{pad(i + 1)}</span>
+          <span class="t"><b>{m.label}</b></span>
+          <span class="c mono">{counts[m.href]}</span>
+        </a>
+      ))}
+      {latest && (
+        <a class="latest" href={`/blog/${latest.id}/`} data-label="BLOG" data-reveal>
+          <span class="label">Latest log</span>
+          <span>{latest.data.title}</span>
+        </a>
+      )}
+    </nav>
+  </section>
+</Base>
+
+<style>
+  .home {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.8fr); align-items: center; gap: clamp(24px, 4vw, 64px);
+    min-height: calc(100dvh - var(--head) - clamp(40px, 8vh, 96px) - 140px);
+  }
+  .name { font-weight: 900; font-size: clamp(40px, 4.8vw, 78px); line-height: 1.02; letter-spacing: -0.025em; margin: 0 0 18px; }
+  .role { font: 500 12px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--soft); margin: 0 0 22px; }
+  .tag { font-weight: 300; font-size: clamp(20px, 1.9vw, 26px); color: var(--acc); margin: 0 0 14px; }
+  .bio { color: var(--soft); max-width: 40ch; margin: 0 0 26px; }
+  .intro .row { gap: 22px; font-size: 14px; }
+
+  .stage { position: relative; width: min(36vw, 560px, 62vh); aspect-ratio: 1; }
+  #viz { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .core {
+    position: absolute; left: 26%; top: 26%; width: 48%; height: 48%; border-radius: 50%; overflow: hidden;
+    box-shadow: 0 0 0 1px var(--line2), 0 0 0 8px var(--bg), 0 0 0 9px var(--line); will-change: transform;
+  }
+  .core img { width: 100%; height: 100%; object-fit: cover; }
+  .core:focus-visible { outline-offset: 12px; }
+
+  .menu { display: grid; border-top: 1px solid var(--line); }
+  .menu a:not(.latest) {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+    padding: 18px 4px; border-bottom: 1px solid var(--line); text-decoration: none; position: relative;
+  }
+  .menu a:not(.latest)::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--acc); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
+  .menu a:hover::after, .menu a:focus-visible::after { transform: none; }
+  .n { font-size: 11px; color: var(--dim); }
+  .menu b { display: block; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; line-height: 1.2; transition: color 0.2s; }
+  .menu small { font-size: 11px; color: var(--dim); letter-spacing: 0.15em; }
+  .c { font-size: 11px; color: var(--dim); }
+  .menu a:hover b, .menu a:hover .n { color: var(--acc); }
+  .latest { display: grid; gap: 6px; padding-top: 22px; text-decoration: none; color: var(--soft); font-size: 15px; }
+  .latest:hover span:last-child { color: var(--acc); }
+
+  @media (max-width: 1100px) {
+    .home { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .stage { grid-column: 1 / -1; order: -1; justify-self: center; width: min(80vw, 440px); }
+  }
+  @media (max-width: 700px) { .home { grid-template-columns: minmax(0, 1fr); } }
+</style>

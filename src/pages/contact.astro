@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { profile } from '../lib/data';
+import { site } from '../site.config';
+
+const email = profile.links.email.replace(/^mailto:/, '');
+const channels = [
+  { label: 'Email', value: email, href: profile.links.email, copy: email },
+  { label: 'GitHub', value: profile.links.github.replace(/^https?:\/\//, ''), href: profile.links.github },
+  { label: 'LinkedIn', value: 'Jay Mark Agsoy', href: profile.links.linkedin },
+  { label: 'Résumé', value: 'PDF', href: profile.links.resume, reload: true },
+];
+---
+<Base title="Contact" description={`Get in touch with ${profile.name}.`}>
+  <PageHead en="Contact" index="05" title="Say hello" lead="Questions, collaborations, or something you'd like built. Send a message and I'll get back to you." />
+
+  <section class="contact">
+    <form class="form" id="contact-form" data-endpoint={site.contact.formEndpoint} data-email={email} novalidate data-reveal>
+      <div class="two">
+        <label class="f"><span>Name</span><input name="name" autocomplete="name" required /></label>
+        <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+      </div>
+      <fieldset class="topics">
+        <legend>Topic</legend>
+        {['Work / internship', 'Freelance project', 'Collaboration', 'Just saying hi'].map((t, i) => (
+          <label><input type="radio" name="topic" value={t} checked={i === 0} /><span>{t}</span></label>
+        ))}
+      </fieldset>
+      <label class="f"><span>Message</span><textarea name="message" rows="7" required></textarea></label>
+      <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="row">
+        <button class="btn solid" type="submit">Send message →</button>
+        <p class="note" id="contact-note" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <aside class="channels" data-reveal>
+      <span class="label">Or reach me directly</span>
+      <ul>
+        {channels.map((c) => (
+          <li>
+            <a href={c.href} data-flash={c.label.toUpperCase()} target={c.href.startsWith('http') || c.reload ? '_blank' : undefined} rel="noopener" data-astro-reload={c.reload ? '' : undefined}>
+              <span class="k mono">{c.label}</span>
+              <span class="v">{c.value}</span>
+            </a>
+            {c.copy && <button class="copy" type="button" data-copy={c.copy}>Copy</button>}
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </section>
+</Base>
+
+<script>
+  function initContact() {
+    const form = document.querySelector<HTMLFormElement>('#contact-form');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = '1';
+    const note = document.querySelector<HTMLElement>('#contact-note')!;
+    const say = (msg: string, bad = false) => { note.textContent = msg; note.classList.toggle('bad', bad); };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select it'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+    }));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      if ((d.get('_gotcha') as string)?.length) return; // bots fill hidden fields
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const name = String(d.get('name')).trim(), from = String(d.get('email')).trim();
+      const topic = String(d.get('topic')), message = String(d.get('message')).trim();
+      const endpoint = form.dataset.endpoint;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      if (endpoint) {
+        btn.disabled = true; say('Sending…');
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ name, email: from, topic, message, _subject: `[Portfolio] ${topic} — ${name}` }),
+          });
+          if (!res.ok) throw new Error(String(res.status));
+          form.reset(); say('Sent. Thanks, I’ll get back to you soon.');
+        } catch {
+          say(`Couldn’t send right now. Email me at ${form.dataset.email} instead.`, true);
+        } finally { btn.disabled = false; }
+        return;
+      }
+      const subject = encodeURIComponent(`[Portfolio] ${topic} — ${name}`);
+      const body = encodeURIComponent(`${message}\n\n— ${name} (${from})`);
+      location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+      say(`Your email app should open with the message ready. If it doesn’t, email ${form.dataset.email}.`);
+    });
+  }
+  document.addEventListener('astro:page-load', initContact);
+</script>
+
+<style>
+  .contact { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .form { display: grid; gap: 22px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .f { display: grid; gap: 8px; }
+  .f span, legend { font: 500 11px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+  .f input, .f textarea {
+    width: 100%; font: 17px/1.6 var(--f); color: var(--ink); background: transparent;
+    border: 0; border-bottom: 1px solid var(--line2); padding: 8px 0; border-radius: 0; resize: vertical;
+    transition: border-color 0.2s;
+  }
+  .f textarea { border: 1px solid var(--line2); padding: 12px 14px; }
+  .f input:focus, .f textarea:focus { outline: none; border-color: var(--acc); }
+  .topics { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .topics legend { margin-bottom: 10px; }
+  .topics label { cursor: pointer; }
+  .topics input { position: absolute; opacity: 0; pointer-events: none; }
+  .topics span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line2); font-size: 14px; color: var(--soft); transition: 0.2s; }
+  .topics input:checked + span { background: var(--acc); border-color: var(--acc); color: var(--bg); }
+  .topics input:focus-visible + span { outline: 1px solid var(--acc); outline-offset: 3px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .note { margin: 0; font-size: 14px; color: var(--soft); flex: 1; min-width: 200px; }
+  .note.bad { color: #ff9c9c; }
+  .channels { display: grid; gap: 14px; }
+  .channels ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .channels li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+  .channels a { flex: 1; display: grid; gap: 2px; padding: 18px 4px; text-decoration: none; }
+  .channels .k { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--acc); }
+  .channels .v { font-size: 17px; overflow-wrap: anywhere; }
+  .copy { font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); padding: 10px 6px 10px 14px; min-height: 44px; }
+  .copy:hover { color: var(--acc); }
+  @media (max-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>

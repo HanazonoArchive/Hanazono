@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { fmtDate, pad } from '../../lib/data';
+
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Blog" description="Write-ups, notes and build logs.">
+  <PageHead en="Logs" index="03" title="Blog" lead="Build logs, write-ups and things I figured out the hard way." />
+  <ol class="logs">
+    {posts.map((p, i) => (
+      <li data-reveal>
+        <a href={`/blog/${p.id}/`} data-label="BLOG">
+          <span class="mono n">{pad(posts.length - i)}</span>
+          <time class="mono" datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+          <span class="t"><b>{p.data.title}{p.data.draft && <em> · draft</em>}</b><small>{p.data.description}</small></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  {posts.length === 0 && <p class="muted">No posts yet. Add a Markdown file to <code>src/content/blog/</code>.</p>}
+</Base>
+
+<style>
+  .logs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .logs a { display: grid; grid-template-columns: 40px 130px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 26px 4px; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .n { font-size: 11px; color: var(--acc); }
+  time { font-size: 12px; color: var(--dim); }
+  .t b { display: block; font-weight: 700; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; transition: color 0.2s; }
+  .t em { font-style: normal; color: var(--acc); font-size: 0.6em; }
+  .t small { display: block; color: var(--soft); font-size: 15px; margin-top: 4px; }
+  .logs a:hover b { color: var(--acc); }
+  @media (max-width: 700px) { .logs a { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+</style>

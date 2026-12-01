@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hanazono",
+  "compatibility_date": "2026-05-26",
+  "observability": { "enabled": true },
+  // Astro builds the static site into ./dist; Cloudflare serves it as assets.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

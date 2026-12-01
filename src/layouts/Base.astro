@@ -1,0 +1,55 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Shell from '../components/Shell.astro';
+import { site } from '../site.config';
+import { profile } from '../lib/data';
+import palette from '../data/palette.json';
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string; image?: string }
+const { title, description = site.description, image = profile.avatar } = Astro.props;
+const fullTitle = title ? `${title} · ${site.title}` : `${site.title} — ${profile.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const vars = `:root{--acc:${palette.accent};--acc2:${palette.accent2};--bg:${palette.bg};--bg2:${palette.bg2}}`;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image ?? '/favicon.png', Astro.site)} />
+    <meta name="theme-color" content={palette.bg} />
+    <style set:html={vars}></style>
+    <script is:inline>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add("fonts-wait");
+        try {
+          if (!sessionStorage.getItem('hz:intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('pre-intro', 'booting');
+        } catch (e) {}
+        // reveal once fonts are in (no reflow jump); never wait longer than 2.5s
+        var done = function () { h.classList.remove('fonts-wait'); };
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(done); setTimeout(done, 2500); } else done();
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <Shell />
+    <main class="page" id="main">
+      <slot />
+      <footer class="foot">
+        <span>© {year} {profile.name}</span>
+        <span><a href={profile.links.github} target="_blank" rel="noopener">GitHub</a> · <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a> · <a href={profile.links.email}>Email</a></span>
+      </footer>
+    </main>
+  </body>
+</html>

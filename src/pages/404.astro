@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="404">
+  <section class="err">
+    <span class="label acc" data-reveal>Error 404</span>
+    <h1 class="display" data-split>Route not found</h1>
+    <p class="lead" data-reveal>This page doesn't exist or it moved. The music's still playing, though.</p>
+    <div class="row" data-reveal>
+      <a class="btn solid" href="/" data-label="HOME">Home →</a>
+      <a class="btn" href="/projects/" data-label="PROJECTS">Projects</a>
+    </div>
+  </section>
+</Base>
+<style>.err { min-height: 50vh; display: grid; align-content: center; gap: 22px; }</style>

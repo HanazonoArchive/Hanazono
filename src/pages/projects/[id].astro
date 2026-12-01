@@ -1,0 +1,132 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { repo, fmtDate, pad, cacheDate } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+  return all.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, i, prev: all[(i - 1 + all.length) % all.length], next: all[(i + 1) % all.length], total: all.length },
+  }));
+}
+
+const { entry, i, prev, next, total } = Astro.props;
+const p = entry.data;
+const r = repo(p.githubRepo);
+const t = r?.telemetry;
+const langs = (r?.languages ?? []).filter((l) => l.percent >= 0.5);
+---
+<Base title={p.title} description={p.summary} image={p.image}>
+  <article>
+    <header class="phead">
+      <span class="label acc" data-reveal><span class="mono">TRACK {pad(i + 1)} / {pad(total)}</span>{p.kicker}</span>
+      <h1 class="display" data-split>{p.title}</h1>
+      <p class="lead" data-reveal>{p.summary}</p>
+      <div class="row" data-reveal>
+        {p.githubUrl && <a class="btn solid" href={p.githubUrl} target="_blank" rel="noopener">Source ↗</a>}
+        {p.liveUrl && <a class="btn" href={p.liveUrl} target="_blank" rel="noopener">Live ↗</a>}
+        <a class="btn" href="/projects/" data-label="PROJECTS">← All tracks</a>
+      </div>
+    </header>
+
+    {p.image && (
+      <figure class="shot" data-reveal>
+        <img src={p.image} alt={`${p.title} screenshot`} width="1600" height="870" />
+      </figure>
+    )}
+
+    <div class="body">
+      <div>
+        {p.story.map((s, k) => (
+          <section class="part" data-reveal>
+            <span class="mono n">{pad(k + 1)}</span>
+            <div>
+              <h2 class="h2">{s.heading}</h2>
+              {s.content && <p class="txt">{s.content}</p>}
+              {s.items && (
+                <ul class="items">
+                  {s.items.map((it) => {
+                    const cut = it.indexOf(': ');
+                    return cut > 0 && cut < 70
+                      ? <li><b>{it.slice(0, cut)}.</b> {it.slice(cut + 2)}</li>
+                      : <li>{it}</li>;
+                  })}
+                </ul>
+              )}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <aside class="side" data-reveal>
+        {t && (
+          <>
+            <span class="label">Repository</span>
+            <dl>
+              <div><dt>Stars</dt><dd>{t.stars}</dd></div>
+              <div><dt>Forks</dt><dd>{t.forks}</dd></div>
+              <div><dt>Release</dt><dd>{t.latestRelease?.tagName ?? '—'}</dd></div>
+              <div><dt>Updated</dt><dd>{fmtDate(t.pushedAt)}</dd></div>
+            </dl>
+            {langs.length > 0 && (
+              <>
+                <div class="lbar" aria-hidden="true">{langs.map((l) => <i style={`width:${l.percent}%;background:${l.color}`} />)}</div>
+                <ul class="langs">{langs.map((l) => <li><i style={`background:${l.color}`} />{l.name}<span>{l.percentDisplay}</span></li>)}</ul>
+              </>
+            )}
+            {t.latestCommit && (
+              <p class="commit"><span class="mono acc">{t.latestCommit.sha}</span> {t.latestCommit.message}</p>
+            )}
+            {cacheDate && <p class="mono muted small">synced {fmtDate(cacheDate)}</p>}
+          </>
+        )}
+        <span class="label">Built with</span>
+        <ul class="tags">{p.technologies.map((x) => <li>{x}</li>)}</ul>
+        <ul class="tags">{p.tags.map((x) => <li>{x}</li>)}</ul>
+      </aside>
+    </div>
+
+    <nav class="pn" aria-label="More projects">
+      <a href={`/projects/${prev.id}/`} data-label={prev.data.title.toUpperCase()}><span class="label">← Previous</span><b>{prev.data.title}</b></a>
+      <a href={`/projects/${next.id}/`} data-label={next.data.title.toUpperCase()}><span class="label">Next →</span><b>{next.data.title}</b></a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .phead .display { overflow-wrap: anywhere; }
+  .shot { margin: 0 0 clamp(48px, 8vh, 96px); border: 1px solid var(--line); background: var(--bg2); }
+  .shot img { width: 100%; height: auto; }
+  .body { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .part { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 32px 0; border-top: 1px solid var(--line); }
+  .n { font-size: 12px; color: var(--acc); padding-top: 10px; }
+  .txt { color: var(--soft); margin: 0; }
+  .items { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; color: var(--soft); max-width: 70ch; }
+  .items b { color: var(--ink); font-weight: 700; }
+  .side { position: sticky; top: calc(var(--head) + 28px); display: grid; gap: 14px; padding-top: 32px; border-top: 1px solid var(--line); }
+  dl { margin: 0 0 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  dt { font: 500 10px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+  dd { margin: 2px 0 0; font-size: 17px; font-weight: 700; }
+  .lbar { display: flex; height: 3px; gap: 2px; }
+  .lbar i { display: block; min-width: 3px; }
+  .langs { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 2px; font-size: 13px; color: var(--soft); }
+  .langs li { display: flex; align-items: center; gap: 8px; }
+  .langs li i { width: 6px; height: 6px; border-radius: 50%; }
+  .langs span { margin-left: auto; font: 12px var(--mono); color: var(--dim); }
+  .commit { margin: 0 0 4px; font-size: 13px; color: var(--soft); overflow-wrap: anywhere; }
+  .small { font-size: 11px; margin: 0 0 18px; }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; margin-top: 96px; border-top: 1px solid var(--line); }
+  .pn a { display: grid; gap: 6px; padding: 28px 0; text-decoration: none; }
+  .pn a:last-child { text-align: right; justify-items: end; border-left: 1px solid var(--line); }
+  .pn b { font-weight: 900; font-size: clamp(22px, 3vw, 40px); line-height: 1.1; transition: color 0.2s; }
+  .pn a:hover b { color: var(--acc); }
+  @media (max-width: 900px) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; }
+  }
+  @media (max-width: 560px) {
+    .pn { grid-template-columns: minmax(0, 1fr); }
+    .pn a:last-child { text-align: left; justify-items: start; border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>

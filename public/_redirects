@@ -1,0 +1,4 @@
+# old single-page site URLs
+/project.html      /projects/     301
+/credentials.html  /credentials/  301
+/index.html        /              301

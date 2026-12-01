@@ -1,0 +1,87 @@
+---
+/**
+ * Hidden content editor. Not linked anywhere, not indexed.
+ * Password comes from STUDIO_PASSWORD in .env (or the host's build env vars).
+ * Only a salted SHA-256 hash of it ends up in the page.
+ */
+import { createHash, randomBytes } from 'node:crypto';
+import projects from '../data/projects.json';
+import certs from '../data/certifications.json';
+import palette from '../data/palette.json';
+import '../styles/global.css';
+import '../styles/studio.css';
+
+const raw = import.meta.glob('../content/blog/*.{md,mdx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const posts = Object.entries(raw).map(([path, text]) => ({ file: path.split('/').pop()!, text }));
+const pw = import.meta.env.STUDIO_PASSWORD ?? process.env.STUDIO_PASSWORD ?? '';
+const salt = randomBytes(16).toString('hex');
+const hash = pw ? createHash('sha256').update(salt + pw).digest('hex') : '';
+const data = JSON.stringify({ projects, posts, certs, salt, hash }).replace(/</g, '\\u003c');
+const vars = `:root{--acc:${palette.accent};--acc2:${palette.accent2};--bg:${palette.bg};--bg2:${palette.bg2}}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Studio · Hanazono</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style set:html={vars}></style>
+  </head>
+  <body class="studio">
+    <script type="application/json" id="studio-data" set:html={data}></script>
+
+    <section class="st-lock" id="lock">
+      <form class="st-lockbox" id="lockform">
+        <span class="label acc">Hanazono · Studio</span>
+        <h1 class="h2">Content editor</h1>
+        {hash ? (
+          <>
+            <label class="st-field"><span>Password</span><input type="password" id="pw" autocomplete="current-password" required autofocus /></label>
+            <button class="btn solid" type="submit">Unlock</button>
+            <p class="st-err" id="pwerr" role="alert"></p>
+          </>
+        ) : (
+          <p class="muted">The studio is off. Add <code>STUDIO_PASSWORD=your-password</code> to <code>.env</code> (or to your host's build environment variables), then restart <code>npm run dev</code> or rebuild.</p>
+        )}
+      </form>
+    </section>
+
+    <div class="st-app" id="app" hidden>
+      <header class="st-bar">
+        <a class="st-brand" href="/">← Site</a>
+        <nav class="st-tabs" role="tablist">
+          <button role="tab" data-tab="projects" aria-selected="true">Projects <span data-count="projects"></span></button>
+          <button role="tab" data-tab="posts" aria-selected="false">Blog <span data-count="posts"></span></button>
+          <button role="tab" data-tab="certs" aria-selected="false">Credentials <span data-count="certs"></span></button>
+        </nav>
+        <span class="st-status" id="status" aria-live="polite"></span>
+        <div class="st-actions">
+          <button class="btn" type="button" id="discard">Discard changes</button>
+          <button class="btn solid" type="button" id="download">Download zip</button>
+        </div>
+      </header>
+      <div class="st-main">
+        <aside class="st-list" id="list"></aside>
+        <section class="st-edit" id="editor"></section>
+        <section class="st-prev">
+          <div class="st-prevbar">
+            <span class="label">Live preview</span>
+            <div class="st-seg" role="group" aria-label="Preview width">
+              <button type="button" data-w="full" aria-pressed="true">Desktop</button>
+              <button type="button" data-w="phone" aria-pressed="false">Phone</button>
+            </div>
+          </div>
+          <div class="st-frame" id="frame"><div class="pv" id="preview"></div></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="st-toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      import '../scripts/studio.ts';
+    </script>
+  </body>
+</html>

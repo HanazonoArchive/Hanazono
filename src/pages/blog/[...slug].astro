@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { fmtDate } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const mins = Math.max(1, Math.round((post.body?.split(/\s+/).length ?? 0) / 220));
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article class="post">
+    <header class="phead">
+      <span class="label acc" data-reveal>{fmtDate(post.data.date)} · {mins} min</span>
+      <h1 class="display" data-split>{post.data.title}</h1>
+      <p class="lead" data-reveal>{post.data.description}</p>
+      <ul class="tags" data-reveal>{post.data.tags.map((t) => <li>{t}</li>)}</ul>
+    </header>
+    <div class="prose" data-reveal><Content /></div>
+    <nav class="pn">
+      {older ? <a href={`/blog/${older.id}/`} data-label="BLOG"><span class="label">← Older</span><b>{older.data.title}</b></a> : <span />}
+      <a class="r" href={newer ? `/blog/${newer.id}/` : '/blog/'} data-label="BLOG"><span class="label">{newer ? 'Newer →' : 'All logs →'}</span><b>{newer ? newer.data.title : 'Archive'}</b></a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .post { max-width: 780px; margin: 0 auto; }
+  .post .display { font-size: clamp(36px, 5vw, 64px); }
+  .prose { font-size: 18px; line-height: 1.9; color: var(--soft); }
+  .prose :global(h2) { font-weight: 700; font-size: 28px; line-height: 1.3; color: var(--ink); margin: 2.2em 0 0.6em; }
+  .prose :global(h3) { font-weight: 700; font-size: 21px; color: var(--ink); margin: 1.8em 0 0.5em; }
+  .prose :global(a) { color: var(--acc); text-underline-offset: 3px; }
+  .prose :global(strong) { color: var(--ink); }
+  .prose :global(code) { font: 0.86em var(--mono); color: var(--acc); }
+  .prose :global(pre) { padding: 20px 22px; overflow-x: auto; border: 1px solid var(--line); background: var(--bg2) !important; font-size: 14px; line-height: 1.7; }
+  .prose :global(pre code) { color: inherit; }
+  .prose :global(blockquote) { margin: 1.6em 0; padding-left: 22px; border-left: 1px solid var(--acc); color: var(--ink); font-weight: 300; font-size: 21px; }
+  .prose :global(img) { border: 1px solid var(--line); margin: 1.5em 0; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 3em 0; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { border-bottom: 1px solid var(--line); padding: 8px 12px; text-align: left; }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; margin-top: 80px; border-top: 1px solid var(--line); }
+  .pn a { display: grid; gap: 6px; padding: 26px 0; text-decoration: none; }
+  .pn .r { text-align: right; justify-items: end; }
+  .pn b { font-weight: 700; font-size: 19px; transition: color 0.2s; }
+  .pn a:hover b { color: var(--acc); }
+  @media (max-width: 560px) { .pn { grid-template-columns: minmax(0, 1fr); } .pn .r { text-align: left; justify-items: start; } }
+</style>

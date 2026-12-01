@@ -80,11 +80,13 @@ Write here.
 { src: '/audio/my-song.mp3', title: 'My Song', artist: 'Me', bpm: 175 },
 ```
 
-They show up in the playlist (click the spinning disc in the corner). Songs play once and then the next one starts; set `loop: true` with `loopStart` / `loopEnd` (seconds) to loop a section instead. `bpm` and `offset` drive the beat pulse, so set them per song.
+They show up in the playlist (click the spinning disc in the corner). The player has previous / play-pause / next buttons; pausing freezes the beat visuals too, and clicking the avatar on the home page always restarts the theme with the intro, even when paused. Songs play once and then the next one starts; set `loop: true` with `loopStart` / `loopEnd` (seconds) to loop a section instead. `bpm` and `offset` drive the beat pulse, so set them per song.
 
 The **first** entry is the theme: the intro is timed to it, with the last word landing on `dropBeat` (16). The included `theme.mp3` is a generated placeholder (180 BPM, 4-bar build, drop at beat 16); `scripts/make-demo-track.py` regenerates it. To use your own theme, make the drop land on beat 16, or change `dropBeat`.
 
 **Change the intro words.** In `src/site.config.ts`, `site.intro.words` flash one per beat (TOMORROW, BEYOND, HORIZON…) and `site.intro.word` is the one it lands on at the drop (FUTURE). Nav labels (and the small line shown on the loading cover) are in `site.nav`. Set `oncePerSession: false` to show the intro on every visit while you tweak it (or click the avatar in the centre of the home page).
+
+**Heading glitch.** Every 3 seconds there's a 30% chance one visible heading glitches for a moment. Change `EVERY`, `CHANCE` or the junk characters at the top of `src/scripts/glitch.ts`. It's drawn on overlay layers, so headings never change size, and it's off for visitors who prefer reduced motion.
 
 **Colours.** They come from your GitHub avatar automatically (`npm run palette` to refresh by hand; `node scripts/palette.mjs --file pic.png` to use another image). The defaults are at the top of `src/styles/global.css`.
 

@@ -17,6 +17,7 @@ export class Engine {
   wave = new Uint8Array(1024);
   startedAt = 0;
   playing = false;
+  paused = false;
   muted = false;
   volume = 0.75;
   bass = 0;
@@ -160,6 +161,8 @@ export class Engine {
     if (!this.ctx || !this.analyser) { this.index = i; return this.start(); }
     const my = ++this.token;
     const t = site.playlist[(i + site.playlist.length) % site.playlist.length];
+    if (this.ctx.state === 'suspended') await this.ctx.resume(); // e.g. after pause
+    this.setPaused(false);
     const buf = await this.decode(t);
     if (!buf || my !== this.token) return;
     if (join && this.clock) at = this.elapsed + 0.05; // measured after decoding, so the music lands exactly on the clock
@@ -193,9 +196,33 @@ export class Engine {
     if (first) window.dispatchEvent(new CustomEvent('hz:audio-start'));
   }
 
+  private setPaused(p: boolean) {
+    this.paused = p;
+    flag('paused', p);
+    window.dispatchEvent(new CustomEvent('hz:paused', { detail: p }));
+  }
+
+  /** Pause freezes the audio clock, so the beat (and visuals) hold exactly where they are. */
+  async pause() {
+    if (!this.ctx || !this.playing || this.paused) return;
+    this.setPaused(true);
+    await this.ctx.suspend();
+  }
+  async resume() {
+    if (!this.ctx || !this.playing) return this.start();
+    await this.ctx.resume();
+    this.setPaused(false);
+  }
+  toggle() { return this.paused || !this.playing ? this.resume() : this.pause(); }
+  next() { return this.play(this.index + 1); }
+  /** like most players: restart the song if we're more than 3s in, otherwise go back one */
+  prev() { return this.play(this.elapsed > 3 ? this.index : this.index - 1); }
+
   /** Fade out and stop (used while the replay's loading screen is up). */
   stop() {
     if (!this.ctx || !this.src || !this.gain) return;
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    this.setPaused(false);
     ++this.token;
     const src = this.src;
     this.src = undefined;

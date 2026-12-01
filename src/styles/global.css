@@ -127,7 +127,17 @@ main.page { position: relative; z-index: 2; }
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
   overflow: hidden; max-width: 68px; transition: max-width 0.5s var(--ease), transform 0.5s var(--ease), opacity 0.4s;
 }
-.dj.open, .dj:hover, .dj:focus-within, .pl-open .dj { max-width: 380px; }
+.dj.open, .dj:hover, .dj:focus-within, .pl-open .dj { max-width: min(500px, calc(100vw - 24px)); }
+.dj .ctrls { display: flex; flex: none; border-left: 1px solid var(--line); padding-left: 4px; }
+.dj .ctrls button { width: 38px; height: 44px; display: grid; place-items: center; color: var(--soft); }
+.dj .ctrls button:hover { color: var(--acc); }
+.dj .ctrls svg { width: 15px; height: 15px; }
+.dj .ctrls .pp svg { width: 19px; height: 19px; }
+.dj .i-play { display: none; }
+.paused .dj .i-play, .dj.idle .i-play { display: block; }
+.paused .dj .i-pause, .dj.idle .i-pause { display: none; }
+.paused .dj .disc { animation-play-state: paused; }
+.paused .pl .eq i { animation-play-state: paused; }
 .dj .disc {
   position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--line2);
@@ -138,7 +148,7 @@ main.page { position: relative; z-index: 2; }
 .playing .dj .disc { animation: spin 3s linear infinite; }
 .muted-on .dj .disc { animation-play-state: paused; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.dj .info { display: grid; gap: 1px; white-space: nowrap; flex: none; width: 210px; }
+.dj .info { display: grid; gap: 1px; white-space: nowrap; flex: none; width: 190px; }
 .dj .info small { font: 500 10px var(--mono); letter-spacing: 0.2em; color: var(--acc); }
 .dj .info b { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
 .dj .info span { font: 11px var(--mono); color: var(--dim); }
@@ -272,3 +282,8 @@ html.pre-intro main.page { opacity: 0; }
 .fc-name { position: relative; font-weight: 900; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fc-line { position: relative; display: block; height: 2px; margin-top: 8px; width: min(220px, 60%); background: var(--bg); transform-origin: left; }
 .fc-line::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 24px; background: var(--acc); }
+
+/* ---------- occasional heading glitch (scripts/glitch.ts) ---------- */
+.gl-host { position: relative; }
+.gl-hide { color: transparent !important; }
+.gl-layer { position: absolute; left: 0; top: 0; width: 100%; margin: 0; pointer-events: none; user-select: none; white-space: inherit; }

@@ -6,6 +6,7 @@ import { startBackground } from './background';
 import { startVisualizer } from './visualizer';
 import { setupTransitions } from './transitions';
 import { attachFlash } from './flash';
+import { startGlitches } from './glitch';
 import { needsIntro, runBoot, replayIntro, skipIntro } from './intro';
 import { site } from '../site.config';
 
@@ -16,6 +17,7 @@ const fontsReady = document.fonts?.ready ?? Promise.resolve();
 /* ---------- once per visit (these elements are persisted) ---------- */
 startBackground(document.querySelector<HTMLCanvasElement>('#bg')!);
 setupTransitions();
+startGlitches();
 
 
 /* ---------- disc player badge ---------- */
@@ -39,7 +41,7 @@ const paintMute = () => {
   muteBtn.setAttribute('aria-label', muted ? 'Unmute music' : 'Mute music');
   muteBtn.querySelector<SVGElement>('.on')!.style.display = muted ? 'none' : '';
   muteBtn.querySelector<SVGElement>('.off')!.style.display = muted ? '' : 'none';
-  if (engine.playing) djState.textContent = muted ? 'MUTED' : 'NOW PLAYING';
+  if (engine.playing) djState.textContent = engine.paused ? 'PAUSED' : muted ? 'MUTED' : 'NOW PLAYING';
 };
 engine.setMuted(muted);
 paintMute();
@@ -56,6 +58,17 @@ window.addEventListener('hz:audio-start', () => {
   discBtn.setAttribute('aria-label', 'Open playlist');
   paintMute();
   peek();
+});
+
+/* ---------- transport: prev / play-pause / next ---------- */
+const toggleBtn = dj.querySelector<HTMLButtonElement>('[data-toggle]')!;
+toggleBtn.addEventListener('click', () => engine.toggle());
+dj.querySelector('[data-next]')!.addEventListener('click', () => engine.next());
+dj.querySelector('[data-prev]')!.addEventListener('click', () => engine.prev());
+window.addEventListener('hz:paused', (e) => {
+  const p = (e as CustomEvent).detail as boolean;
+  toggleBtn.setAttribute('aria-label', p ? 'Play' : 'Pause');
+  if (engine.playing) djState.textContent = p ? 'PAUSED' : muted ? 'MUTED' : 'NOW PLAYING';
 });
 
 /* ---------- playlist ---------- */

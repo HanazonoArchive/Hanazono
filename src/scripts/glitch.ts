@@ -1,11 +1,11 @@
 /**
- * Occasional heading glitch: every 3 seconds there's a 30% chance one visible heading
+ * Heading glitch: every 5 seconds one visible heading
  * breaks up for a moment — sliced, shifted, letters swapped for junk — then snaps back.
  * The effect is drawn on overlay layers, so the real heading never changes size (no layout shift).
  */
 const SELECTOR = 'main.page .display, main.page .name, main.page .h2';
-const EVERY = 3000;
-const CHANCE = 0.3;
+const EVERY = 5000;
+const CHANCE = 1; // 1 = every time
 const JUNK = '!<>-_\\/[]{}=+*^?#%&$01░▒▓█ΛΣΞΨ';
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

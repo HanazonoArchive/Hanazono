@@ -86,7 +86,7 @@ The **first** entry is the theme: the intro is timed to it, with the last word l
 
 **Change the intro words.** In `src/site.config.ts`, `site.intro.words` flash one per beat (TOMORROW, BEYOND, HORIZON…) and `site.intro.word` is the one it lands on at the drop (FUTURE). Nav labels (and the small line shown on the loading cover) are in `site.nav`. Set `oncePerSession: false` to show the intro on every visit while you tweak it (or click the avatar in the centre of the home page).
 
-**Heading glitch.** Every 3 seconds there's a 30% chance one visible heading glitches for a moment. Change `EVERY`, `CHANCE` or the junk characters at the top of `src/scripts/glitch.ts`. It's drawn on overlay layers, so headings never change size, and it's off for visitors who prefer reduced motion.
+**Heading glitch.** Every 5 seconds one visible heading glitches for a moment. Change `EVERY` (ms), `CHANCE` (1 = every time) or the junk characters at the top of `src/scripts/glitch.ts`. It's drawn on overlay layers, so headings never change size, and it's off for visitors who prefer reduced motion.
 
 **Colours.** They come from your GitHub avatar automatically (`npm run palette` to refresh by hand; `node scripts/palette.mjs --file pic.png` to use another image). The defaults are at the top of `src/styles/global.css`.
 

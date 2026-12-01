@@ -125,9 +125,12 @@ main.page { position: relative; z-index: 2; }
   background: color-mix(in srgb, var(--bg2) 94%, transparent);
   border: 1px solid var(--line2); border-radius: 4px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
-  overflow: hidden; max-width: 68px; transition: max-width 0.5s var(--ease), transform 0.5s var(--ease), opacity 0.4s;
+  overflow: hidden; width: 68px; transition: width 0.5s var(--ease), transform 0.5s var(--ease), opacity 0.4s;
 }
-.dj.open, .dj:hover, .dj:focus-within, .pl-open .dj { max-width: min(500px, calc(100vw - 24px)); }
+:root { --dj-right: 18px; --dj-w: min(470px, calc(100vw - var(--dj-right) * 2)); }
+.dj { right: var(--dj-right); }
+/* open player and playlist share one width, both right-aligned */
+.dj.open, .dj:hover, .dj:focus-within, .pl-open .dj { width: var(--dj-w); }
 .dj .ctrls { display: flex; flex: none; border-left: 1px solid var(--line); padding-left: 4px; }
 .dj .ctrls button { width: 38px; height: 44px; display: grid; place-items: center; color: var(--soft); }
 .dj .ctrls button:hover { color: var(--acc); }
@@ -148,7 +151,7 @@ main.page { position: relative; z-index: 2; }
 .playing .dj .disc { animation: spin 3s linear infinite; }
 .muted-on .dj .disc { animation-play-state: paused; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.dj .info { display: grid; gap: 1px; white-space: nowrap; flex: none; width: 190px; }
+.dj .info { display: grid; gap: 1px; white-space: nowrap; flex: 1 0 150px; min-width: 150px; overflow: hidden; }
 .dj .info small { font: 500 10px var(--mono); letter-spacing: 0.2em; color: var(--acc); }
 .dj .info b { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
 .dj .info span { font: 11px var(--mono); color: var(--dim); }
@@ -163,7 +166,7 @@ html.pre-intro .dj { transform: translateY(140%); }
 
 /* playlist (opens from the disc) */
 .pl {
-  position: fixed; right: 18px; bottom: 98px; z-index: 61; width: min(360px, calc(100vw - 36px));
+  position: fixed; right: var(--dj-right); bottom: 98px; z-index: 61; width: var(--dj-w);
   max-height: min(60vh, 460px); display: grid; grid-template-rows: auto minmax(0, 1fr);
   background: color-mix(in srgb, var(--bg2) 96%, transparent); border: 1px solid var(--line2); border-radius: 4px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
@@ -258,7 +261,9 @@ html.pre-intro main.page { opacity: 0; }
   .nav a { padding: 0 8px; }
   .nav a span { font-size: 11px; letter-spacing: 0.1em; }
   .nav a[href='/'] { display: none; }
-  .dj { right: 12px; bottom: 12px; }
+  :root { --dj-right: 12px; }
+  .dj { bottom: 12px; }
+  .pl { bottom: 92px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }

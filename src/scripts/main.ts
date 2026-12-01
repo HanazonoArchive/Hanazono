@@ -62,9 +62,28 @@ window.addEventListener('hz:audio-start', () => {
 
 /* ---------- transport: prev / play-pause / next ---------- */
 const toggleBtn = dj.querySelector<HTMLButtonElement>('[data-toggle]')!;
-toggleBtn.addEventListener('click', () => engine.toggle());
-dj.querySelector('[data-next]')!.addEventListener('click', () => engine.next());
-dj.querySelector('[data-prev]')!.addEventListener('click', () => engine.prev());
+// bind once, even if this module were ever evaluated twice (e.g. dev hot reload) — a double
+// listener would pause and instantly resume
+const once = (el: Element, fn: () => void) => {
+  const e = el as HTMLElement;
+  if (e.dataset.bound) return;
+  e.dataset.bound = '1';
+  e.addEventListener('click', (ev) => { ev.stopPropagation(); fn(); });
+};
+once(toggleBtn, () => engine.toggle());
+once(dj.querySelector('[data-next]')!, () => engine.next());
+once(dj.querySelector('[data-prev]')!, () => engine.prev());
+// media keys / headset buttons / OS media controls
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.setActionHandler('play', () => engine.resume());
+  navigator.mediaSession.setActionHandler('pause', () => engine.pause());
+  navigator.mediaSession.setActionHandler('nexttrack', () => engine.next());
+  navigator.mediaSession.setActionHandler('previoustrack', () => engine.prev());
+}
+addEventListener('keydown', (e) => {
+  const t = e.target as HTMLElement;
+  if (e.key.toLowerCase() === 'k' && !t.closest('input, textarea, [contenteditable]') && engine.playing) engine.toggle();
+});
 window.addEventListener('hz:paused', (e) => {
   const p = (e as CustomEvent).detail as boolean;
   toggleBtn.setAttribute('aria-label', p ? 'Play' : 'Pause');

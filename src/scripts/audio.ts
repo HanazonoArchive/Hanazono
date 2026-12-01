@@ -148,7 +148,7 @@ export class Engine {
   /** Start the music on the first click / key anywhere (browsers block sound before that). */
   armUnlock() {
     const go = (e: Event) => {
-      if ((e.target as Element | null)?.closest?.('[data-mute]')) return;
+      if ((e.target as Element | null)?.closest?.('[data-mute], [data-toggle], [data-next], [data-prev]')) return;
       removeEventListener('pointerdown', go, true);
       removeEventListener('keydown', go, true);
       this.start();
@@ -203,16 +203,27 @@ export class Engine {
     window.dispatchEvent(new CustomEvent('hz:paused', { detail: p }));
   }
 
-  /** Pause freezes the audio clock, so the beat (and visuals) hold exactly where they are. */
+  /**
+   * Pause: silence immediately (gain → 0), then freeze the audio clock so the beat visuals hold too.
+   * Resume does the reverse. Both are safe to call repeatedly.
+   */
   async pause() {
     if (!this.ctx || !this.playing || this.paused) return;
     this.setPaused(true);
-    await this.ctx.suspend();
+    const t = this.ctx.currentTime;
+    this.gain?.gain.cancelScheduledValues(t);
+    this.gain?.gain.setTargetAtTime(0, t, 0.015);
+    await new Promise((r) => setTimeout(r, 80));
+    if (this.paused && this.ctx.state === 'running') await this.ctx.suspend();
   }
   async resume() {
     if (!this.ctx || !this.playing) return this.start();
-    await this.ctx.resume();
+    if (!this.paused && this.ctx.state === 'running') return;
     this.setPaused(false);
+    await this.ctx.resume();
+    const t = this.ctx.currentTime;
+    this.gain?.gain.cancelScheduledValues(t);
+    this.gain?.gain.setTargetAtTime(this.muted ? 0 : this.volume, t, 0.03);
   }
   toggle() { return this.paused || !this.playing ? this.resume() : this.pause(); }
   next() { return this.play(this.index + 1); }
@@ -259,7 +270,7 @@ export class Engine {
   setMuted(m: boolean) {
     this.muted = m;
     flag('muted-on', m);
-    if (this.gain && this.ctx) this.gain.gain.setTargetAtTime(m ? 0 : this.volume, this.ctx.currentTime, 0.05);
+    if (this.gain && this.ctx && !this.paused) this.gain.gain.setTargetAtTime(m ? 0 : this.volume, this.ctx.currentTime, 0.05);
   }
 
   onBeat(f: BeatFn) { this.beatFns.add(f); return () => this.beatFns.delete(f); }

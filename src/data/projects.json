@@ -293,55 +293,110 @@
     ]
   },
   {
-    "id": "yogurting-os-launcher",
-    "title": "Yogurting OS Server & Launcher",
-    "kicker": "Reverse Engineering & Distributed MMORPG Server",
-    "summary": "An open-source, asynchronous distributed game server engine for Yogurting Online built with .NET 8 and C#, replacing legacy Delphi systems with modern System.IO.Pipelines networking, reverse-engineered protocol handlers, and real-time AI.",
+    "id": "switchnext",
+    "title": "SwitchNext",
+    "kicker": "Switch & Switch 2 Game Finder",
+    "summary": "A curated Nintendo Switch and Switch 2 game discovery workspace powered by Next.js, Neon Postgres, live 49-currency eShop pricing, and anti-slop empirical-Bayes quality ranking.",
     "featured": true,
-    "githubRepo": "HanazonoArchive/Yogurting-OS-Launcher",
-    "githubUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher",
+    "githubRepo": "HanazonoArchive/SwitchNext",
+    "githubUrl": "https://github.com/HanazonoArchive/SwitchNext",
+    "liveUrl": "https://switchnext.vercel.app",
     "technologies": [
-      "C#",
-      ".NET 8",
-      "Asynchronous I/O",
-      "Reverse Engineering",
-      "TCP Sockets"
+      "TypeScript",
+      "Next.js",
+      "React",
+      "PostgreSQL",
+      "Tailwind CSS"
     ],
     "tags": [
-      "Distributed Systems",
-      "Reverse Engineering",
-      ".NET 8",
-      "Game Server",
-      "Binary Protocol"
+      "Next.js 16",
+      "Drizzle ORM",
+      "Bayesian Ranking",
+      "49 Live Currencies",
+      "eShop Discovery"
     ],
-    "image": "/projects/yogurting-os-launcher.png",
+    "image": "/projects/switchnext.png",
     "story": [
       {
-        "heading": "Distributed Multi-Daemon Topology",
+        "heading": "Bayesian Quality & Anti-Slop Filtering",
         "items": [
-          "Decoupled daemon architecture: orchestrates LoginServer (10000), FieldServer (10002), EpisodeServer (10003), and CommServer (10004) concurrently across independent asynchronous event loops.",
-          "Zero-allocation packet processing: leverages System.IO.Pipelines to parse binary network packets and stream raw opcodes with minimal memory footprint."
+          "Empirical-Bayes scoring: combines critic reviews (weighted 2x) and player reviews with Bayesian shrinkage (M=25, C=73), keeping unrated titles neutral instead of inflating noise.",
+          "Legitimacy & anti-slop heuristics: filters out discount-spam bundles, clone releases, AI filler, and cloud-only ports while surfacing overlooked games via Hidden Gem Z-scores and MMR diversity re-ranking.",
+          "Cross-region catalog merging: links US, EU, and JP eShop entries by application ID prefix, product code (HAC/BEE/JP icode), normalized titles, and Wikidata EN/JA mappings."
         ]
       },
       {
-        "heading": "Protocol Reverse Engineering & Formula Parity",
+        "heading": "Multi-Mode Discovery & Live FX",
         "items": [
-          "Binary disassembly & verification: reverse-engineered against original client PE binaries (LuGameEngineDX9.dll, Yogurting.exe) and DMS network grammars.",
-          "Accurate game formulas: achieves exact mathematical parity with legacy combat, weapon DEX scaling (Blade, Glove, Blunt, Spirit), critical hit calculations, and EXP tables."
+          "12 discovery modes & 3 layouts: switch across All, Balanced, Top Rated, New Releases, Hidden Gems, Best Value & Sales, Under 20h, Co-op & Party, Free Demos, Physical, Switch 2, and Imports & Niche in Tile, List, or Detailed views.",
+          "49 regional eShop currencies: converts storefront prices live against USD across 49 official eShop countries via /api/fx with 6-hour caching and bundled fallbacks.",
+          "Inline multi-genre & hardware filters: filter by Switch 1 / Switch 2 compatibility, searchable genres, English language support, release origin, format, budget cap, and playtime."
         ]
       },
       {
-        "heading": "Spatial World & 4Hz Monster AI Loop",
+        "heading": "Decision Dossier & Library Calibration",
         "items": [
-          "Campus map management: manages spatial instances across Estiva Academy, Soyul Middle School, and exterior hunting zones with warp gate portals.",
-          "Real-time AI state machine: dedicated 4Hz (250ms tick) loop handling aggro propagation, pursuit pathing, and field mob behaviors."
+          "Focused Decision Dossier: presents publisher legitimacy track records, critic and player rating meters, regional pricing offers, and Switch 2 performance or upgrade notes.",
+          "On-demand JP translation & DLC lookup: translates Japanese eShop text via /api/translate and resolves regional expansions via /api/dlc with 7-day DB caching.",
+          "Local taste personalization: tag games as Loved, Own It, or Skip inside the My Library drawer to tune TF-IDF taste vectors, suppress owned series, and export or import collections as JSON."
         ]
       },
       {
-        "heading": "Data-Driven Game Database",
+        "heading": "Serverless Postgres & Automated Sync",
         "items": [
-          "Automated tabular dataset parsing: dynamically deserializes 14,000+ items, 8,000+ reinforcement stones, 450+ fields, and 150+ episodes from 31 database tables.",
-          "Live interactive CLI: integrated administrative console with interactive commands for runtime inspecting, account creation, and world synchronization."
+          "Next.js 16 & Neon Postgres: built with React 19, Drizzle ORM, Zod schema validation, and sliding-window IP rate limiting.",
+          "Daily catalog pipeline: syncs US, EU, and JP eShop listings alongside IGDB, RAWG, Wikipedia readership signals, and FX rates on an automated GitHub Actions schedule."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "switchtheme-studio",
+    "title": "SwitchTheme Studio",
+    "kicker": "Browser NXTheme Studio & Renderer",
+    "summary": "An in-browser Nintendo Switch custom theme (.nxtheme) editor and console-accurate WebGL previewer built with React, TypeScript, and PixiJS, featuring built-in stock layouts and installer-exact layout.json patching.",
+    "featured": true,
+    "githubRepo": "HanazonoArchive/SwitchTheme_Studio",
+    "githubUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio",
+    "liveUrl": "https://switchthemestudio.vercel.app",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "PixiJS",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "tags": [
+      "PixiJS / WebGL",
+      "NXThemes (.nxtheme)",
+      "BFLYT / SARC",
+      "Figma-Style Editor",
+      "Console Preview"
+    ],
+    "image": "/projects/switchtheme-studio.png",
+    "story": [
+      {
+        "heading": "Console-Accurate WebGL Preview",
+        "items": [
+          "Firmware 23.0.1 pane trees: parses and renders Nintendo Switch SARC, Yaz0, BFLYT, BFLAN, BNTX, and ASTC structures via PixiJS 8 across Home Menu, Lock Screen, All Software, System Settings, News, User Page, and Player Select.",
+          "No dump required: ships generated stock layouts matching a 23.0.1 dump pane-for-pane with stand-in icons, while optionally loading your own .szs files locally in the browser.",
+          "Live preview & console compression: test focus movement, Basic White / Basic Black modes, suspended games, and bit-identical stb_dxt DXT1/DXT5 texture compression before exporting."
+        ]
+      },
+      {
+        "heading": "Figma-Style Layout & Style Editor",
+        "items": [
+          "Component-aware canvas: click once to select whole game icons, applet buttons, or settings rows or double-click inside, using smart guides, equal-spacing snaps, rotation knobs, rulers, and a measure tool.",
+          "Layer view & style Inspector: inspect components exploded into angled 3D slabs, filter panes by status or colour tags, and edit vertex/material colours, system palette values, corner radius, borders, and draw order.",
+          "Labelled undo history & runtime cautions: records every action by name in a history dock and alerts in the Inspector when qlaunch overrides a layout value at runtime."
+        ]
+      },
+      {
+        "heading": "Installer-Exact Patching & Export",
+        "items": [
+          "SwitchThemesCommon parity: applies layout.json patches, PullFrontPanes/PushBackPanes draw order, custom applet and lock icons, theme animations, and NXThemes Installer firmware fixes.",
+          "Community presets & compatibility checks: bundles 57 validated Themezer layout presets and flags layout patches or animations unsupported by the target firmware.",
+          "One-click .nxtheme & pack export: saves projects automatically in IndexedDB and exports format v17 .nxtheme files or multi-screen .zip packs with optional Hekate boot logos."
         ]
       }
     ]

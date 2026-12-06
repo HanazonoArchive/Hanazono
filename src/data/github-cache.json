@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T18:12:55.739Z",
+  "generatedAt": "2026-12-06T16:42:48.099Z",
   "repos": {
     "HanazonoArchive/Chromatic-Menu": {
       "telemetry": {
@@ -160,7 +160,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/Chromatic-Menu/blob/main/SPEC.md"
         }
       ],
-      "cachedAt": "2026-12-01T18:12:49.592Z"
+      "cachedAt": "2026-12-06T16:42:33.191Z"
     },
     "HanazonoArchive/RBX-Server-Manager": {
       "telemetry": {
@@ -275,7 +275,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/RBX-Server-Manager/blob/main/start.bat"
         }
       ],
-      "cachedAt": "2026-12-01T18:12:51.155Z"
+      "cachedAt": "2026-12-06T16:42:35.586Z"
     },
     "HanazonoArchive/SapphirePlus": {
       "telemetry": {
@@ -426,7 +426,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/SapphirePlus/blob/main/SafeMode_Restrictions.md"
         }
       ],
-      "cachedAt": "2026-12-01T18:12:52.615Z"
+      "cachedAt": "2026-12-06T16:42:38.465Z"
     },
     "HanazonoArchive/PhilNITSLab": {
       "telemetry": {
@@ -646,7 +646,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/PhilNITSLab/blob/main/vercel.json"
         }
       ],
-      "cachedAt": "2026-12-01T18:12:54.008Z"
+      "cachedAt": "2026-12-06T16:42:40.893Z"
     },
     "HanazonoArchive/Lumen": {
       "telemetry": {
@@ -765,150 +765,337 @@
           "htmlUrl": "https://github.com/HanazonoArchive/Lumen/blob/main/skills-lock.json"
         }
       ],
-      "cachedAt": "2026-12-01T18:12:55.529Z"
+      "cachedAt": "2026-12-06T16:42:43.245Z"
     },
-    "HanazonoArchive/Yogurting-OS-Launcher": {
+    "HanazonoArchive/SwitchNext": {
       "telemetry": {
-        "name": "Yogurting-OS-Launcher",
-        "fullName": "HanazonoArchive/Yogurting-OS-Launcher",
-        "description": "Reverse-engineered, data-driven .NET 8 game server engine reviving Yogurting Online (ヨーグルティング / 요구르팅). Replaces legacy Delphi with high-throughput Async TCP.",
+        "name": "SwitchNext",
+        "fullName": "HanazonoArchive/SwitchNext",
+        "description": "Curated Nintendo Switch & Switch 2 game finder powered by Next.js, Neon Postgres, and anti-slop Bayesian ranking. Browse US/EU/JP eShops in 49 live currencies, filter by genre, playtime, and English support, inspect translated JP verdicts & DLC, and personalize shelves from your Switch library.",
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "language": "C#",
+        "language": "TypeScript",
         "defaultBranch": "master",
-        "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher",
-        "updatedAt": "2026-09-15T16:11:59Z",
-        "pushedAt": "2026-09-15T16:11:54Z",
+        "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext",
+        "updatedAt": "2026-11-29T21:47:37Z",
+        "pushedAt": "2026-12-01T03:14:27Z",
         "license": null,
         "latestCommit": {
-          "sha": "de1e11a",
-          "message": "still figuring out the episodes",
-          "date": "2026-09-15T16:11:46Z",
-          "author": "Hanazono Archive"
+          "sha": "73826e5",
+          "message": "feat: add ModeToolbar component for discovery view controls",
+          "date": "2026-12-01T03:14:17Z",
+          "author": "HanazonoArchive"
         },
         "latestRelease": null
       },
       "branches": [
+        "game-page-redesign",
         "master"
       ],
       "languages": [
         {
-          "name": "C#",
-          "bytes": 942900,
-          "percent": 99.5,
-          "percentDisplay": "99.5%",
-          "color": "#178600"
+          "name": "TypeScript",
+          "bytes": 850511,
+          "percent": 99.8,
+          "percentDisplay": "99.8%",
+          "color": "#3178c6"
         },
         {
-          "name": "Batchfile",
-          "bytes": 3053,
-          "percent": 0.3,
-          "percentDisplay": "0.3%",
-          "color": "#C1F12E"
-        },
-        {
-          "name": "Python",
-          "bytes": 1552,
+          "name": "CSS",
+          "bytes": 1357,
           "percent": 0.2,
           "percentDisplay": "0.2%",
-          "color": "#3572A5"
+          "color": "#563d7c"
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 465,
+          "percent": 0.2,
+          "percentDisplay": "< 0.1%",
+          "color": "#f1e05a"
         }
       ],
       "contents": [
         {
-          "name": "config",
-          "path": "config",
+          "name": ".github",
+          "path": ".github",
           "type": "dir",
           "size": 0,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/tree/master/config"
-        },
-        {
-          "name": "data",
-          "path": "data",
-          "type": "dir",
-          "size": 0,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/tree/master/data"
-        },
-        {
-          "name": "dictionary",
-          "path": "dictionary",
-          "type": "dir",
-          "size": 0,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/tree/master/dictionary"
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/tree/master/.github"
         },
         {
           "name": "docs",
           "path": "docs",
           "type": "dir",
           "size": 0,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/tree/master/docs"
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/tree/master/docs"
         },
         {
-          "name": "logs",
-          "path": "logs",
+          "name": "public",
+          "path": "public",
           "type": "dir",
           "size": 0,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/tree/master/logs"
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/tree/master/public"
         },
         {
-          "name": "scratch",
-          "path": "scratch",
+          "name": "scripts",
+          "path": "scripts",
           "type": "dir",
           "size": 0,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/tree/master/scratch"
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/tree/master/scripts"
         },
         {
           "name": "src",
           "path": "src",
           "type": "dir",
           "size": 0,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/tree/master/src"
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/tree/master/src"
+        },
+        {
+          "name": ".env.example",
+          "path": ".env.example",
+          "type": "file",
+          "size": 654,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/.env.example"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "type": "file",
+          "size": 494,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/.gitignore"
+        },
+        {
+          "name": "AGENTS.md",
+          "path": "AGENTS.md",
+          "type": "file",
+          "size": 679,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/AGENTS.md"
+        },
+        {
+          "name": "drizzle.config.ts",
+          "path": "drizzle.config.ts",
+          "type": "file",
+          "size": 354,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/drizzle.config.ts"
+        },
+        {
+          "name": "eslint.config.mjs",
+          "path": "eslint.config.mjs",
+          "type": "file",
+          "size": 465,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/eslint.config.mjs"
+        },
+        {
+          "name": "next.config.ts",
+          "path": "next.config.ts",
+          "type": "file",
+          "size": 1049,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/next.config.ts"
+        },
+        {
+          "name": "package-lock.json",
+          "path": "package-lock.json",
+          "type": "file",
+          "size": 329048,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/package-lock.json"
+        },
+        {
+          "name": "package.json",
+          "path": "package.json",
+          "type": "file",
+          "size": 1195,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/package.json"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "type": "file",
+          "size": 13162,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/README.md"
+        },
+        {
+          "name": "tsconfig.json",
+          "path": "tsconfig.json",
+          "type": "file",
+          "size": 670,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/tsconfig.json"
+        },
+        {
+          "name": "vitest.config.mts",
+          "path": "vitest.config.mts",
+          "type": "file",
+          "size": 223,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/vitest.config.mts"
+        }
+      ],
+      "cachedAt": "2026-12-06T16:42:45.544Z"
+    },
+    "HanazonoArchive/SwitchTheme_Studio": {
+      "telemetry": {
+        "name": "SwitchTheme_Studio",
+        "fullName": "HanazonoArchive/SwitchTheme_Studio",
+        "description": "Create, edit and preview Nintendo Switch custom themes (.nxtheme) in your browser. Console-accurate live preview of Home, Lock, All Software, Settings and more, built-in stock layouts (no dump needed), a Figma-style layout editor and installer-exact layout.json patching. Exports themes ready for NXThemes Installer.",
+        "stars": 1,
+        "forks": 0,
+        "openIssues": 0,
+        "language": "TypeScript",
+        "defaultBranch": "main",
+        "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio",
+        "updatedAt": "2026-11-12T06:02:04Z",
+        "pushedAt": "2026-11-18T18:11:03Z",
+        "license": null,
+        "latestCommit": {
+          "sha": "32ff9b0",
+          "message": "Render Themezer layouts like the console: icon size, All Software, News, menus, footers",
+          "date": "2026-11-18T18:10:05Z",
+          "author": "Claude"
+        },
+        "latestRelease": null
+      },
+      "branches": [
+        "main",
+        "studio-core-rework"
+      ],
+      "languages": [
+        {
+          "name": "TypeScript",
+          "bytes": 724059,
+          "percent": 97.6,
+          "percentDisplay": "97.6%",
+          "color": "#3178c6"
+        },
+        {
+          "name": "CSS",
+          "bytes": 12095,
+          "percent": 1.6,
+          "percentDisplay": "1.6%",
+          "color": "#563d7c"
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 5099,
+          "percent": 0.7,
+          "percentDisplay": "0.7%",
+          "color": "#f1e05a"
+        },
+        {
+          "name": "HTML",
+          "bytes": 880,
+          "percent": 0.2,
+          "percentDisplay": "0.1%",
+          "color": "#e34c26"
+        }
+      ],
+      "contents": [
+        {
+          "name": "docs",
+          "path": "docs",
+          "type": "dir",
+          "size": 0,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/tree/main/docs"
+        },
+        {
+          "name": "public",
+          "path": "public",
+          "type": "dir",
+          "size": 0,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/tree/main/public"
+        },
+        {
+          "name": "scripts",
+          "path": "scripts",
+          "type": "dir",
+          "size": 0,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/tree/main/scripts"
+        },
+        {
+          "name": "src",
+          "path": "src",
+          "type": "dir",
+          "size": 0,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/tree/main/src"
         },
         {
           "name": "tests",
           "path": "tests",
           "type": "dir",
           "size": 0,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/tree/master/tests"
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/tree/main/tests"
         },
         {
-          "name": "createAccount.bat",
-          "path": "createAccount.bat",
+          "name": ".gitignore",
+          "path": ".gitignore",
           "type": "file",
-          "size": 2382,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/blob/master/createAccount.bat"
+          "size": 298,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/.gitignore"
+        },
+        {
+          "name": ".oxlintrc.json",
+          "path": ".oxlintrc.json",
+          "type": "file",
+          "size": 245,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/.oxlintrc.json"
+        },
+        {
+          "name": "index.html",
+          "path": "index.html",
+          "type": "file",
+          "size": 880,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/index.html"
+        },
+        {
+          "name": "package-lock.json",
+          "path": "package-lock.json",
+          "type": "file",
+          "size": 100250,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/package-lock.json"
+        },
+        {
+          "name": "package.json",
+          "path": "package.json",
+          "type": "file",
+          "size": 891,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/package.json"
         },
         {
           "name": "README.md",
           "path": "README.md",
           "type": "file",
-          "size": 15251,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/blob/master/README.md"
+          "size": 24489,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/README.md"
         },
         {
-          "name": "startServer.bat",
-          "path": "startServer.bat",
+          "name": "tsconfig.app.json",
+          "path": "tsconfig.app.json",
           "type": "file",
-          "size": 671,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/blob/master/startServer.bat"
+          "size": 686,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/tsconfig.app.json"
         },
         {
-          "name": "winyg.exe.lnk",
-          "path": "winyg.exe.lnk",
+          "name": "tsconfig.json",
+          "path": "tsconfig.json",
           "type": "file",
-          "size": 897,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/blob/master/winyg.exe.lnk"
+          "size": 119,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/tsconfig.json"
         },
         {
-          "name": "Yogurting.sln",
-          "path": "Yogurting.sln",
+          "name": "tsconfig.node.json",
+          "path": "tsconfig.node.json",
           "type": "file",
-          "size": 3124,
-          "htmlUrl": "https://github.com/HanazonoArchive/Yogurting-OS-Launcher/blob/master/Yogurting.sln"
+          "size": 558,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/tsconfig.node.json"
+        },
+        {
+          "name": "vite.config.ts",
+          "path": "vite.config.ts",
+          "type": "file",
+          "size": 233,
+          "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/vite.config.ts"
         }
       ],
-      "cachedAt": "2026-11-15T04:38:28.153Z"
+      "cachedAt": "2026-12-06T16:42:48.099Z"
     }
   }
 }

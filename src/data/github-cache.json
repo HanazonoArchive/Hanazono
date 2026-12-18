@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:15:35.793Z",
+  "generatedAt": "2026-12-18T17:27:47.232Z",
   "repos": {
     "HanazonoArchive/Chromatic-Menu": {
       "telemetry": {
@@ -13,18 +13,18 @@
         "defaultBranch": "main",
         "htmlUrl": "https://github.com/HanazonoArchive/Chromatic-Menu",
         "updatedAt": "2026-11-12T04:41:37Z",
-        "pushedAt": "2026-11-12T03:41:33Z",
+        "pushedAt": "2026-12-18T14:06:36Z",
         "license": null,
         "latestCommit": {
-          "sha": "d843ea4",
-          "message": "docs: add read-only Supabase diagnostics and PGRST002 troubleshooting",
-          "date": "2026-11-12T03:37:21Z",
+          "sha": "09d96cf",
+          "message": "feat: add Chromatic Menu desktop application, telemetry, and web dashboard setup",
+          "date": "2026-12-18T14:04:38Z",
           "author": "Hanazono Archive"
         },
         "latestRelease": {
-          "tagName": "v1.0.7",
-          "name": "v1.0.7",
-          "publishedAt": "2026-09-24T11:30:43Z"
+          "tagName": "v1.0.8",
+          "name": "v1.0.8",
+          "publishedAt": "2026-12-18T14:06:37Z"
         }
       },
       "branches": [
@@ -33,30 +33,30 @@
       "languages": [
         {
           "name": "C#",
-          "bytes": 430056,
-          "percent": 92.2,
-          "percentDisplay": "92.2%",
+          "bytes": 415272,
+          "percent": 91.8,
+          "percentDisplay": "91.8%",
           "color": "#178600"
         },
         {
           "name": "Batchfile",
-          "bytes": 16064,
-          "percent": 3.4,
-          "percentDisplay": "3.4%",
+          "bytes": 16214,
+          "percent": 3.6,
+          "percentDisplay": "3.6%",
           "color": "#C1F12E"
         },
         {
           "name": "PowerShell",
-          "bytes": 15428,
-          "percent": 3.3,
-          "percentDisplay": "3.3%",
+          "bytes": 15961,
+          "percent": 3.5,
+          "percentDisplay": "3.5%",
           "color": "#255ab0"
         },
         {
           "name": "Python",
           "bytes": 4784,
-          "percent": 1,
-          "percentDisplay": "1%",
+          "percent": 1.1,
+          "percentDisplay": "1.1%",
           "color": "#3572A5"
         }
       ],
@@ -74,13 +74,6 @@
           "type": "dir",
           "size": 0,
           "htmlUrl": "https://github.com/HanazonoArchive/Chromatic-Menu/tree/main/.claude"
-        },
-        {
-          "name": "bin",
-          "path": "bin",
-          "type": "dir",
-          "size": 0,
-          "htmlUrl": "https://github.com/HanazonoArchive/Chromatic-Menu/tree/main/bin"
         },
         {
           "name": "docs",
@@ -111,11 +104,25 @@
           "htmlUrl": "https://github.com/HanazonoArchive/Chromatic-Menu/tree/main/src"
         },
         {
+          "name": "tests",
+          "path": "tests",
+          "type": "dir",
+          "size": 0,
+          "htmlUrl": "https://github.com/HanazonoArchive/Chromatic-Menu/tree/main/tests"
+        },
+        {
           "name": "tools",
           "path": "tools",
           "type": "dir",
           "size": 0,
           "htmlUrl": "https://github.com/HanazonoArchive/Chromatic-Menu/tree/main/tools"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "type": "file",
+          "size": 127,
+          "htmlUrl": "https://github.com/HanazonoArchive/Chromatic-Menu/blob/main/.gitignore"
         },
         {
           "name": "build-msi.ps1",
@@ -128,7 +135,7 @@
           "name": "Chromatic Menu.sln",
           "path": "Chromatic Menu.sln",
           "type": "file",
-          "size": 3121,
+          "size": 4460,
           "htmlUrl": "https://github.com/HanazonoArchive/Chromatic-Menu/blob/main/Chromatic%20Menu.sln"
         },
         {
@@ -160,7 +167,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/Chromatic-Menu/blob/main/SPEC.md"
         }
       ],
-      "cachedAt": "2026-12-18T04:15:26.193Z"
+      "cachedAt": "2026-12-18T17:27:37.811Z"
     },
     "HanazonoArchive/RBX-Server-Manager": {
       "telemetry": {
@@ -174,12 +181,12 @@
         "defaultBranch": "main",
         "htmlUrl": "https://github.com/HanazonoArchive/RBX-Server-Manager",
         "updatedAt": "2026-08-21T05:02:14Z",
-        "pushedAt": "2026-08-18T08:08:40Z",
+        "pushedAt": "2026-12-18T15:05:53Z",
         "license": null,
         "latestCommit": {
-          "sha": "22b989b",
-          "message": "first commit",
-          "date": "2026-08-18T08:08:35Z",
+          "sha": "1f511cd",
+          "message": "feat: implement complete RBX Server Manager UI with styling and components",
+          "date": "2026-12-18T15:05:48Z",
           "author": "Hanazono Archive"
         },
         "latestRelease": null
@@ -190,30 +197,30 @@
       "languages": [
         {
           "name": "JavaScript",
-          "bytes": 165489,
-          "percent": 74.9,
-          "percentDisplay": "74.9%",
+          "bytes": 211492,
+          "percent": 67.1,
+          "percentDisplay": "67.1%",
           "color": "#f1e05a"
         },
         {
           "name": "CSS",
-          "bytes": 33609,
-          "percent": 15.2,
-          "percentDisplay": "15.2%",
+          "bytes": 55057,
+          "percent": 17.5,
+          "percentDisplay": "17.5%",
           "color": "#563d7c"
         },
         {
           "name": "HTML",
-          "bytes": 21376,
-          "percent": 9.7,
-          "percentDisplay": "9.7%",
+          "bytes": 48024,
+          "percent": 15.2,
+          "percentDisplay": "15.2%",
           "color": "#e34c26"
         },
         {
           "name": "Batchfile",
           "bytes": 426,
           "percent": 0.2,
-          "percentDisplay": "0.2%",
+          "percentDisplay": "0.1%",
           "color": "#C1F12E"
         }
       ],
@@ -236,14 +243,14 @@
           "name": "index.html",
           "path": "index.html",
           "type": "file",
-          "size": 15919,
+          "size": 42738,
           "htmlUrl": "https://github.com/HanazonoArchive/RBX-Server-Manager/blob/main/index.html"
         },
         {
           "name": "launch.html",
           "path": "launch.html",
           "type": "file",
-          "size": 5457,
+          "size": 5286,
           "htmlUrl": "https://github.com/HanazonoArchive/RBX-Server-Manager/blob/main/launch.html"
         },
         {
@@ -275,7 +282,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/RBX-Server-Manager/blob/main/start.bat"
         }
       ],
-      "cachedAt": "2026-12-18T04:15:27.869Z"
+      "cachedAt": "2026-12-18T17:27:39.488Z"
     },
     "HanazonoArchive/SapphirePlus": {
       "telemetry": {
@@ -426,7 +433,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/SapphirePlus/blob/main/SafeMode_Restrictions.md"
         }
       ],
-      "cachedAt": "2026-12-18T04:15:29.479Z"
+      "cachedAt": "2026-12-18T17:27:41.182Z"
     },
     "HanazonoArchive/PhilNITSLab": {
       "telemetry": {
@@ -440,13 +447,13 @@
         "defaultBranch": "main",
         "htmlUrl": "https://github.com/HanazonoArchive/PhilNITSLab",
         "updatedAt": "2026-08-07T02:29:29Z",
-        "pushedAt": "2026-08-07T02:29:15Z",
+        "pushedAt": "2026-12-18T13:38:09Z",
         "license": null,
         "latestCommit": {
-          "sha": "0e6390e",
-          "message": "Refactor README formatting and content",
-          "date": "2026-08-07T02:29:15Z",
-          "author": "Jay Mark Agsoy"
+          "sha": "ecbfe2b",
+          "message": "Merge branch 'main' of https://github.com/hanazonoarchive/PhilNITSLab",
+          "date": "2026-12-18T13:37:31Z",
+          "author": "Hanazono Archive"
         },
         "latestRelease": null
       },
@@ -456,44 +463,44 @@
       "languages": [
         {
           "name": "Vue",
-          "bytes": 187593,
-          "percent": 63.3,
-          "percentDisplay": "63.3%",
+          "bytes": 194414,
+          "percent": 59,
+          "percentDisplay": "59%",
           "color": "#41b883"
         },
         {
           "name": "TypeScript",
-          "bytes": 65797,
-          "percent": 22.2,
-          "percentDisplay": "22.2%",
+          "bytes": 91412,
+          "percent": 27.7,
+          "percentDisplay": "27.7%",
           "color": "#3178c6"
         },
         {
           "name": "Shell",
           "bytes": 17696,
-          "percent": 6,
-          "percentDisplay": "6%",
+          "percent": 5.4,
+          "percentDisplay": "5.4%",
           "color": "#89e051"
         },
         {
           "name": "Python",
-          "bytes": 14816,
-          "percent": 5,
-          "percentDisplay": "5%",
+          "bytes": 14719,
+          "percent": 4.5,
+          "percentDisplay": "4.5%",
           "color": "#3572A5"
         },
         {
           "name": "CSS",
           "bytes": 7291,
-          "percent": 2.5,
-          "percentDisplay": "2.5%",
+          "percent": 2.2,
+          "percentDisplay": "2.2%",
           "color": "#563d7c"
         },
         {
           "name": "PLpgSQL",
-          "bytes": 3216,
-          "percent": 1.1,
-          "percentDisplay": "1.1%",
+          "bytes": 4079,
+          "percent": 1.2,
+          "percentDisplay": "1.2%",
           "color": "#38bdf8"
         },
         {
@@ -562,17 +569,24 @@
           "htmlUrl": "https://github.com/HanazonoArchive/PhilNITSLab/tree/main/supabase"
         },
         {
+          "name": "tests",
+          "path": "tests",
+          "type": "dir",
+          "size": 0,
+          "htmlUrl": "https://github.com/HanazonoArchive/PhilNITSLab/tree/main/tests"
+        },
+        {
           "name": ".env.example",
           "path": ".env.example",
           "type": "file",
-          "size": 177,
+          "size": 268,
           "htmlUrl": "https://github.com/HanazonoArchive/PhilNITSLab/blob/main/.env.example"
         },
         {
           "name": ".gitignore",
           "path": ".gitignore",
           "type": "file",
-          "size": 662,
+          "size": 726,
           "htmlUrl": "https://github.com/HanazonoArchive/PhilNITSLab/blob/main/.gitignore"
         },
         {
@@ -607,7 +621,7 @@
           "name": "nuxt.config.ts",
           "path": "nuxt.config.ts",
           "type": "file",
-          "size": 3922,
+          "size": 3601,
           "htmlUrl": "https://github.com/HanazonoArchive/PhilNITSLab/blob/main/nuxt.config.ts"
         },
         {
@@ -621,14 +635,14 @@
           "name": "package.json",
           "path": "package.json",
           "type": "file",
-          "size": 1843,
+          "size": 1886,
           "htmlUrl": "https://github.com/HanazonoArchive/PhilNITSLab/blob/main/package.json"
         },
         {
           "name": "README.md",
           "path": "README.md",
           "type": "file",
-          "size": 4048,
+          "size": 5921,
           "htmlUrl": "https://github.com/HanazonoArchive/PhilNITSLab/blob/main/README.md"
         },
         {
@@ -646,7 +660,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/PhilNITSLab/blob/main/vercel.json"
         }
       ],
-      "cachedAt": "2026-12-18T04:15:31.136Z"
+      "cachedAt": "2026-12-18T17:27:42.753Z"
     },
     "HanazonoArchive/Lumen": {
       "telemetry": {
@@ -765,7 +779,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/Lumen/blob/main/skills-lock.json"
         }
       ],
-      "cachedAt": "2026-12-18T04:15:32.778Z"
+      "cachedAt": "2026-12-18T17:27:44.269Z"
     },
     "HanazonoArchive/SwitchNext": {
       "telemetry": {
@@ -779,13 +793,13 @@
         "defaultBranch": "master",
         "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext",
         "updatedAt": "2026-11-29T21:47:37Z",
-        "pushedAt": "2026-12-01T03:14:27Z",
+        "pushedAt": "2026-12-18T14:18:30Z",
         "license": null,
         "latestCommit": {
-          "sha": "73826e5",
-          "message": "feat: add ModeToolbar component for discovery view controls",
-          "date": "2026-12-01T03:14:17Z",
-          "author": "HanazonoArchive"
+          "sha": "0278154",
+          "message": "feat: add core application view components and update documentation",
+          "date": "2026-12-18T14:18:23Z",
+          "author": "Hanazono Archive"
         },
         "latestRelease": null
       },
@@ -796,7 +810,7 @@
       "languages": [
         {
           "name": "TypeScript",
-          "bytes": 850511,
+          "bytes": 851609,
           "percent": 99.8,
           "percentDisplay": "99.8%",
           "color": "#3178c6"
@@ -912,7 +926,7 @@
           "name": "README.md",
           "path": "README.md",
           "type": "file",
-          "size": 13162,
+          "size": 14510,
           "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/README.md"
         },
         {
@@ -930,7 +944,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/SwitchNext/blob/master/vitest.config.mts"
         }
       ],
-      "cachedAt": "2026-12-18T04:15:34.317Z"
+      "cachedAt": "2026-12-18T17:27:45.758Z"
     },
     "HanazonoArchive/SwitchTheme_Studio": {
       "telemetry": {
@@ -943,20 +957,19 @@
         "language": "TypeScript",
         "defaultBranch": "main",
         "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio",
-        "updatedAt": "2026-12-14T09:38:54Z",
-        "pushedAt": "2026-11-18T18:11:03Z",
+        "updatedAt": "2026-12-18T14:17:53Z",
+        "pushedAt": "2026-12-18T14:16:24Z",
         "license": null,
         "latestCommit": {
-          "sha": "32ff9b0",
+          "sha": "374d4b5",
           "message": "Render Themezer layouts like the console: icon size, All Software, News, menus, footers",
           "date": "2026-11-18T18:10:05Z",
-          "author": "Claude"
+          "author": "Hanazono Archive"
         },
         "latestRelease": null
       },
       "branches": [
-        "main",
-        "studio-core-rework"
+        "main"
       ],
       "languages": [
         {
@@ -1095,7 +1108,7 @@
           "htmlUrl": "https://github.com/HanazonoArchive/SwitchTheme_Studio/blob/main/vite.config.ts"
         }
       ],
-      "cachedAt": "2026-12-18T04:15:35.793Z"
+      "cachedAt": "2026-12-18T17:27:47.232Z"
     }
   }
 }
